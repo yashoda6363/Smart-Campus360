@@ -1,0 +1,140 @@
+
+.campus-page {
+  width: 100%;
+}
+
+.campus-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.campus-heading h2 {
+  color: #142b4a;
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.campus-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.location-count {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.location-card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.location-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.location-icon {
+  font-size: 23px;
+}
+
+.location-number {
+  font-size: 11px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 6px 9px;
+  border-radius: 15px;
+}
+
+.location-card h3 {
+  color: #142b4a;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.location-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.location-card .floor-label {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.qr-container {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 12px;
+}
+
+.scan-text {
+  font-size: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+.qr-download-btn,
+.location-report-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.qr-download-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.qr-download-btn:hover {
+  background: #1d4ed8;
+}
+
+.location-report-btn {
+  background: #eaf1ff;
+  color: #1d4ed8;
+}
+
+.location-report-btn:hover {
+  background: #dbeafe;
+}
+
+@media (max-width: 1000px) {
+  .location-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

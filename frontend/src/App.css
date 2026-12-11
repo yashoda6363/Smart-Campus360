@@ -1,0 +1,773 @@
+
+/* ==========================================
+   VVCE SMARTCAMPUS 360 - COMPLETE APP THEME
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #19365f;
+  background: #f3f6fc;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* ==========================================
+   LOGIN PAGE - VVCE CAMPUS BACKGROUND
+   ========================================== */
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(5, 20, 48, 0.65),
+      rgba(10, 43, 91, 0.42),
+      rgba(5, 20, 48, 0.72)
+    ),
+    url("/vvce-campus.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.login-page::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  top: -180px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(65, 145, 255, 0.15);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 45px 42px;
+  position: relative;
+  z-index: 2;
+
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.32);
+  animation: loginAppear 0.7s ease;
+}
+
+@keyframes loginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card h1 {
+  text-align: center;
+  color: #153866;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.login-card .login-subtitle {
+  text-align: center;
+  color: #71809a;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  margin: 12px 0 25px;
+}
+
+.login-card .form-group {
+  margin-bottom: 22px;
+}
+
+.login-card .form-group label {
+  display: block;
+  color: #263d60;
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+
+.login-card input,
+.login-card select {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #d8e2ef;
+  border-radius: 11px;
+  background: #f8faff;
+  color: #172b4d;
+  font-size: 15px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.login-card input:focus,
+.login-card select:focus {
+  border-color: #2864e8;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(40, 100, 232, 0.12);
+}
+
+.login-card .login-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #17428c, #2864e8, #3788f5);
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(40, 100, 232, 0.22);
+  transition: 0.25s;
+}
+
+.login-card .login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 25px rgba(40, 100, 232, 0.3);
+}
+
+/* ==========================================
+   MAIN APPLICATION LAYOUT
+   ========================================== */
+
+.app-layout {
+  display: flex;
+  width: calc(100% - 80px);
+  max-width: 1460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f3f6fc;
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.sidebar {
+  width: 307px;
+  min-width: 307px;
+  min-height: 100vh;
+  padding: 25px 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #172f59;
+  color: white;
+}
+
+.sidebar h2 {
+  text-align: center;
+  color: white;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 0 0 24px;
+  font-weight: 800;
+}
+
+.sidebar-role {
+  text-align: center;
+  color: #dce8ff;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 45px;
+}
+
+.sidebar nav button {
+  width: 100%;
+  padding: 19px 18px;
+  text-align: left;
+  color: #f1f5ff;
+  background: transparent;
+  border: none;
+  border-radius: 11px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background: #2c4c7b;
+}
+
+.logout-button {
+  margin-top: auto;
+  width: 100%;
+  padding: 16px;
+  background: #ad394b;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #922d3e;
+}
+
+/* ==========================================
+   MAIN CONTENT AND TOP BAR
+   ========================================== */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background: #f3f6fc;
+  overflow-x: hidden;
+}
+
+.topbar {
+  min-height: 77px;
+  padding: 18px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: white;
+  border-bottom: 1px solid #e0e6f0;
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #19365f;
+}
+
+.topbar p {
+  margin: 7px 0 0;
+  color: #77849b;
+  font-size: 15px;
+}
+
+.topbar span {
+  color: #71809a;
+  font-size: 15px;
+}
+
+/* ==========================================
+   DASHBOARD STATISTICS
+   ========================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding: 30px 38px;
+  min-width: 0;
+}
+
+.stat-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e1e8f2;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(20, 45, 85, 0.04);
+  transition: 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(20, 45, 85, 0.08);
+}
+
+.stat-card h3 {
+  color: #71809a;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 15px;
+}
+
+.stat-card h1 {
+  color: #2864e8;
+  font-size: 34px;
+  margin: 0;
+}
+
+/* ==========================================
+   CONTENT CARDS
+   ========================================== */
+
+.content-card {
+  margin: 0 38px 30px;
+  padding: 28px 30px;
+  min-width: 0;
+  background: white;
+  border: 1px solid #e1e8f2;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px rgba(20, 45, 85, 0.035);
+}
+
+.content-card > h2 {
+  margin: 0 0 25px;
+  color: #19365f;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* ==========================================
+   QUICK ACTIONS
+   ========================================== */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.quick-actions button {
+  padding: 20px;
+  background: #f5f8ff;
+  border: 1px solid #dce6f5;
+  border-radius: 12px;
+  color: #244d82;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quick-actions button:hover {
+  background: #e8f0ff;
+  border-color: #7ba5ed;
+}
+
+/* ==========================================
+   FORMS
+   ========================================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #304665;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  background: white;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  font-size: 15px;
+  color: #243b5b;
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #3978e7;
+  box-shadow: 0 0 0 3px rgba(57, 120, 231, 0.1);
+}
+
+.content-card form > button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #2864e8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.content-card form > button:hover {
+  background: #174fc8;
+}
+
+/* ==========================================
+   COMPLAINT CARDS
+   ========================================== */
+
+.complaint-card {
+  position: relative;
+  min-width: 0;
+  margin-bottom: 18px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #dfe7f2;
+  border-radius: 14px;
+  transition: 0.2s;
+}
+
+.complaint-card:hover {
+  box-shadow: 0 5px 18px rgba(25, 55, 95, 0.07);
+}
+
+.complaint-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.complaint-header h3 {
+  margin: 0 0 6px;
+  color: #19365f;
+  font-size: 19px;
+}
+
+.complaint-header p {
+  margin: 0;
+  color: #8793a8;
+  font-size: 13px;
+}
+
+.complaint-card > p {
+  color: #65748e;
+  line-height: 1.7;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.complaint-card strong {
+  color: #344b6b;
+}
+
+/* ==========================================
+   STATUS BADGES
+   ========================================== */
+
+.status-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  min-width: 80px;
+  padding: 9px 13px;
+  text-align: center;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff2d7;
+  color: #a56a00;
+}
+
+.status-badge.In-Progress {
+  background: #e3efff;
+  color: #2864bd;
+}
+
+.status-badge.Resolved {
+  background: #ddf6e8;
+  color: #16834a;
+}
+
+.status-badge.Pending-Approval {
+  background: #eee6ff;
+  color: #7043b3;
+}
+
+/* ==========================================
+   VOLUNTEER PROGRESS
+   ========================================== */
+
+.progress-box {
+  margin-top: 18px;
+  padding: 17px;
+  background: #f4f7fd;
+  border: 1px solid #e2eaf5;
+  border-radius: 10px;
+}
+
+.progress-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+}
+
+.progress-box p {
+  color: #66758e;
+  line-height: 1.6;
+}
+
+.progress-box button,
+.complaint-actions button,
+.complaint-card button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2864e8;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.progress-box button:hover,
+.complaint-actions button:hover,
+.complaint-card button:hover {
+  background: #174fc8;
+}
+
+.complaint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.complaint-actions button:last-child {
+  background: #b83d4e;
+}
+
+.complaint-actions button:last-child:hover {
+  background: #922d3e;
+}
+
+/* Available work action */
+.content-card > div > button {
+  margin: 0 0 18px;
+}
+
+/* Empty states */
+.empty-state {
+  padding: 35px 15px;
+  color: #8591a5;
+  text-align: center;
+}
+
+/* ==========================================
+   ANALYTICS COMPONENT SUPPORT
+   ========================================== */
+
+.analytics-container,
+.analytics-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 25px 30px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  min-width: 0;
+  width: 100%;
+}
+
+.chart-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 22px;
+  background: white;
+  border: 1px solid #dfe7f2;
+  border-radius: 17px;
+  box-shadow: 0 4px 14px rgba(20, 45, 85, 0.04);
+  overflow: hidden;
+}
+
+.chart-card h2,
+.chart-card h3 {
+  color: #19365f;
+  text-align: center;
+  font-size: 19px;
+  margin: 0 0 20px;
+}
+
+.chart-card .recharts-responsive-container {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.chart-card svg {
+  max-width: 100%;
+}
+
+/* ==========================================
+   CAMPUS LOCATIONS SUPPORT
+   ========================================== */
+
+.locations-container {
+  width: 100%;
+  min-width: 0;
+}
+
+.location-card {
+  background: white;
+  border: 1px solid #dfe7f2;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1100px) {
+  .app-layout {
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 245px;
+    min-width: 245px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .app-layout {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .sidebar h2 {
+    font-size: 25px;
+  }
+
+  .sidebar nav {
+    margin-top: 15px;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar nav button {
+    width: auto;
+    padding: 12px;
+  }
+
+  .logout-button {
+    margin-top: 15px;
+  }
+
+  .topbar {
+    padding: 17px;
+  }
+
+  .stats-grid {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .content-card {
+    margin: 0 15px 20px;
+    padding: 20px 15px;
+  }
+
+  .analytics-container,
+  .analytics-page {
+    padding: 15px;
+  }
+
+  .analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .chart-card {
+    padding: 14px;
+  }
+
+  .complaint-card {
+    padding: 16px;
+  }
+
+  .complaint-header {
+    flex-wrap: wrap;
+  }
+
+  .login-page {
+    padding: 20px 14px;
+    background-attachment: scroll;
+  }
+
+  .login-card {
+    padding: 34px 24px;
+    border-radius: 19px;
+  }
+
+  .login-card h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 450px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h1 {
+    font-size: 27px;
+  }
+
+  .topbar span {
+    font-size: 12px;
+  }
+}
